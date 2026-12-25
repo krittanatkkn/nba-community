@@ -1,0 +1,18 @@
+# Free plan limits
+
+Checked on **2026-12-25**. Recheck before adding a service and at each milestone.
+
+"Not stated" means the pages read did not say. It does not mean "no card needed".
+
+| Service | Free limits that matter | Card required? | Source |
+|---|---|---|---|
+| Supabase | 2 active projects, 500 MB database, 5 GB egress + 5 GB cached, 50,000 monthly users, 500,000 function calls, 200 realtime connections, 2 million realtime messages. Paused after 1 week of inactivity. No backups | Not stated. Confirm at sign-up | [Pricing](https://supabase.com/pricing), [Realtime limits](https://supabase.com/docs/guides/realtime/limits) |
+| Supabase Auth email | 2 emails an hour, only to project team addresses. We use OAuth only | - | [SMTP guide](https://supabase.com/docs/guides/auth/auth-smtp) |
+| Supabase Cron | No plan restriction stated. Advice: at most 8 jobs at once, 10 minutes each | - | [Cron guide](https://supabase.com/docs/guides/cron) |
+| Vercel Hobby | 100 GB transfer, 1 million function calls, 4 CPU-hours, 100 deployments a day. Personal or non-commercial use only; "commercial" is not defined. Cannot connect repos owned by a Git organisation | Not stated. Confirm at sign-up | [Hobby](https://vercel.com/docs/plans/hobby), [Limits](https://vercel.com/docs/limits), [Terms](https://vercel.com/legal/terms) |
+| Highlightly NBA | 100 requests a day; core data including box scores and standings; no odds | No, according to its own pages | [API docs](https://highlightly.net/nba-api/documentation/), [Terms](https://highlightly.net/terms/) |
+
+## Not verified
+
+- **Highlightly** figures come from search-result extracts of its own pages, not from reading the pages. Its terms on storing, displaying and redistributing data are **unread**. The owner reads them before M1 stores any data.
+- **GitHub Actions** limits for public repositories: see the note added in M0.

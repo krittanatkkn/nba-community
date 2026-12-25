@@ -1,0 +1,21 @@
+# NBA Community
+
+Scoreboard, league table, schedule, team and player statistics, and fan discussion.
+
+**Unofficial fan project, not affiliated with the NBA.** Non-commercial: no ads, payments, betting or prizes.
+
+## Status
+
+In development. See [docs/STATUS.md](docs/STATUS.md) for what works today and [docs/PLAN.md](docs/PLAN.md) for the plan.
+
+## Documentation
+
+| File | Purpose |
+|---|---|
+| [CLAUDE.md](CLAUDE.md) | Working rules, commands and folder map |
+| [docs/PLAN.md](docs/PLAN.md) | Approved plan and acceptance criteria |
+| [docs/STATUS.md](docs/STATUS.md) | Done, in progress, next, known problems |
+| [docs/DECISIONS.md](docs/DECISIONS.md) | Decisions and rejected options |
+| [docs/FREE_PLAN_LIMITS.md](docs/FREE_PLAN_LIMITS.md) | Service limits, with dates and sources |
+| [docs/BACKLOG.md](docs/BACKLOG.md) | Ideas that are not approved |
+| [CHANGELOG.md](CHANGELOG.md) | Notable changes |

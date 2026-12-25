@@ -1,0 +1,36 @@
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# dependencies and build output
+node_modules/
+.next/
+out/
+build/
+dist/
+next-env.d.ts
+*.tsbuildinfo
+
+# caches and test output
+.cache/
+coverage/
+playwright-report/
+test-results/
+.eslintcache
+
+# tools
+.vercel/
+supabase/.temp/
+supabase/.branches/
+.claude/settings.local.json
+.DS_Store
+Thumbs.db
+*.log
+
+# wiki: raw/ holds copies of other people's pages
+.wiki/raw/
+.wiki/.sessions/
+.wiki/.session*
