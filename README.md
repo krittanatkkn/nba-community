@@ -8,6 +8,17 @@ Scoreboard, league table, schedule, team and player statistics, and fan discussi
 
 In development. See [docs/STATUS.md](docs/STATUS.md) for what works today and [docs/PLAN.md](docs/PLAN.md) for the plan.
 
+## Run it locally
+
+You need Node.js 26. No keys or accounts are needed; the site uses invented sample data.
+
+```
+npm ci
+npm run dev
+```
+
+Then open http://localhost:3000.
+
 ## Documentation
 
 | File | Purpose |

@@ -10,9 +10,10 @@ Checked on **2026-12-25**. Recheck before adding a service and at each milestone
 | Supabase Auth email | 2 emails an hour, only to project team addresses. We use OAuth only | - | [SMTP guide](https://supabase.com/docs/guides/auth/auth-smtp) |
 | Supabase Cron | No plan restriction stated. Advice: at most 8 jobs at once, 10 minutes each | - | [Cron guide](https://supabase.com/docs/guides/cron) |
 | Vercel Hobby | 100 GB transfer, 1 million function calls, 4 CPU-hours, 100 deployments a day. Personal or non-commercial use only; "commercial" is not defined. Cannot connect repos owned by a Git organisation | Not stated. Confirm at sign-up | [Hobby](https://vercel.com/docs/plans/hobby), [Limits](https://vercel.com/docs/limits), [Terms](https://vercel.com/legal/terms) |
+| GitHub Actions | Standard runners are free for public repositories. A private repository would have a monthly limit | Not needed for public repositories | [Billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions) |
 | Highlightly NBA | 100 requests a day; core data including box scores and standings; no odds | No, according to its own pages | [API docs](https://highlightly.net/nba-api/documentation/), [Terms](https://highlightly.net/terms/) |
 
 ## Not verified
 
 - **Highlightly** figures come from search-result extracts of its own pages, not from reading the pages. Its terms on storing, displaying and redistributing data are **unread**. The owner reads them before M1 stores any data.
-- **GitHub Actions** limits for public repositories: see the note added in M0.
+- **Vercel and Supabase** card requirements: confirm at sign-up. If either asks for a card, stop.

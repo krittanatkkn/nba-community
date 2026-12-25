@@ -3,6 +3,37 @@
 Free, non-commercial fan site: scoreboard, league table, schedule, team and player stats, and discussion.
 Read [docs/STATUS.md](docs/STATUS.md) first, then the current milestone in [docs/PLAN.md](docs/PLAN.md).
 
+## Commands
+
+Node 26 is required (`.node-version`).
+
+| Command | Purpose |
+|---|---|
+| `npm ci` | Install exact versions |
+| `npm run dev` | Local site at http://localhost:3000, no keys needed |
+| `npm run lint`, `npm run typecheck`, `npm test` | Checks; safe to run in parallel |
+| `npm run build` | Production build |
+| `npm run test:e2e` | Browser tests at 360 px and 1280 px; run `build` first. Uses Edge locally, Chromium in CI |
+
+## Stack
+
+Next.js 16 App Router with Cache Components, React 19, TypeScript strict, Tailwind CSS 4, Vitest, Playwright.
+From M1: Supabase (Postgres, Auth, Cron, Edge Functions). Hosting: Vercel Hobby.
+Next.js 16 differs from older versions: read `node_modules/next/dist/docs/` before using an API ([AGENTS.md](AGENTS.md)).
+
+## Folder map
+
+| Path | Content |
+|---|---|
+| `src/app` | Pages, loading, error and not-found states |
+| `src/components` | Shared interface pieces |
+| `src/lib/games` | Game types, rules, sample data; `source.ts` is the only place pages get games |
+| `src/lib/site.ts` | Name, disclaimer, navigation (list only pages that exist) |
+| `src/app/globals.css` | Design tokens |
+| `tests/unit`, `tests/e2e` | Vitest and Playwright |
+| `docs` | Plan, status, decisions, limits, backlog |
+| `.wiki` | Research articles; start at `.wiki/wiki/concepts/_index.md`. Query it before researching again |
+
 ## Hard rules
 
 1. Every service must be free with no card. Check official docs and update [docs/FREE_PLAN_LIMITS.md](docs/FREE_PLAN_LIMITS.md) first. If something needs payment, stop and offer a free alternative.
