@@ -10,3 +10,8 @@
 | 2026-12-25 | Destructive and security tests run only in CI on a throwaway database | There is one live database | Testing against the live project |
 | 2026-12-25 | Discussions are public to read; 3 valid reports auto-hide an item | One moderator cannot watch all day | Manual review only, members-only reading |
 | 2026-12-25 | Fixtures use made-up teams' results and players | The repo is public and the provider's terms have not been read yet | Committing real provider responses |
+| 2026-12-25 | Sample data uses invented teams, not real ones | A sample score on the public site could be mistaken for a real result | Real team names with fake scores |
+| 2026-12-25 | The sync is started with a single-purpose token, not the Supabase secret key | `pg_net` can expose the request to other database roles. See the wiki article [Data sync](../.wiki/wiki/concepts/data-sync.md) | Supabase's example, which sends the secret key |
+| 2026-12-25 | Publishable and secret Supabase keys only | Legacy `anon` and `service_role` keys are retired in early 2027 | Legacy keys |
+| 2026-12-25 | Fonts come from npm packages and are served by the site | No visitor requests to a font host, and builds don't depend on one | Google Fonts |
+| 2026-12-25 | CI actions are pinned to exact commits | A changed tag cannot alter our CI | Version tags |

@@ -1,0 +1,6 @@
+# Wiki Activity Log
+
+## [2026-12-25] init | Wiki initialized
+## [2026-12-25] ingest | 15 official documentation pages (Supabase, Vercel, Next.js, GitHub)
+## [2026-12-25] compile | 15 sources → 4 new articles (data-sync, database-security, free-plan-limits, community-moderation)
+## [2026-12-25] lint | Partial check by script (the lint tool needs Python): links, sources, coverage and indexes; 0 problems
