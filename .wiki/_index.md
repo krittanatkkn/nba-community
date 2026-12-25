@@ -7,7 +7,7 @@ Last updated: 2026-12-25
 ## Statistics
 
 - Sources: 15 raw documents (not committed)
-- Articles: 4 compiled wiki articles
+- Articles: 5 compiled wiki articles
 - Outputs: 0 generated artifacts
 - Last compiled: 2026-12-25
 - Last lint: 2026-12-25 (partial, by script)

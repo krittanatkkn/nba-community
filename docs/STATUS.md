@@ -1,20 +1,17 @@
 # Status
 
-Updated 2026-12-25.
+Updated 2026-12-25. Live site: https://nba-community.vercel.app
 
 ## Done
-- Plan approved, repo and project docs created
-- M0 app shell: scoreboard with invented sample data, About page, loading, error and not-found states
-- Lint, type check, unit tests, build and browser tests pass locally at 360 px and 1280 px
-- CI workflow and research wiki written
+- **M0 Foundation**, merged in pull request 1 and deployed. CI passes on `main`; all 10 browser tests pass against the live site at 360 px and 1280 px
 
 ## In progress
-- M0: first CI run on the pull request, then the first Vercel deployment
+- Nothing. Waiting for the owner's "continue" to start M1 on `feat/m1-accounts-data`
 
 ## Next
-1. Owner merges the M0 pull request and imports the repo into Vercel
-2. Check the live URL against the M0 acceptance criteria
-3. Before M1: owner reads Highlightly's terms, creates the Supabase project and the two OAuth apps
+1. Owner reads Highlightly's terms and confirms that storing and publicly displaying the data is allowed
+2. Owner creates the Supabase project and the Google and GitHub OAuth apps, and pauses the earlier app's sync
+3. First M1 task: a few real Highlightly calls to prove the league-wide date query
 
 ## Known problems
 - **Blocks M1 data:** Highlightly's terms on storing and displaying data have not been read

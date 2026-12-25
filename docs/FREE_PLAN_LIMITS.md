@@ -16,4 +16,5 @@ Checked on **2026-12-25**. Recheck before adding a service and at each milestone
 ## Not verified
 
 - **Highlightly** figures come from search-result extracts of its own pages, not from reading the pages. Its terms on storing, displaying and redistributing data are **unread**. The owner reads them before M1 stores any data.
-- **Vercel and Supabase** card requirements: confirm at sign-up. If either asks for a card, stop.
+- **Vercel:** the owner signed up and deployed on 2026-12-25 without reporting a card request.
+- **Supabase** card requirement: confirm at sign-up. If it asks for a card, stop.

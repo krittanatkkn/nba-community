@@ -14,6 +14,7 @@ Node 26 is required (`.node-version`).
 | `npm run lint`, `npm run typecheck`, `npm test` | Checks; safe to run in parallel |
 | `npm run build` | Production build |
 | `npm run test:e2e` | Browser tests at 360 px and 1280 px; run `build` first. Uses Edge locally, Chromium in CI |
+| `E2E_BASE_URL=https://nba-community.vercel.app npm run test:e2e` | The same tests against the live site |
 
 ## Stack
 

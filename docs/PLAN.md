@@ -124,11 +124,11 @@ The dashboard uses native charts with your old Looker tabs: overview, shooting, 
 ## Milestones and acceptance criteria
 
 **M0 Foundation:** repo, tools, app shell, tokens, CI, docs, wiki, first deployment
-- [ ] The app runs from a fresh clone with no keys
-- [ ] CI runs lint, type check, unit tests, build and a secret scan, and passes
-- [ ] The live URL loads at 360 px and laptop width with the unofficial-project footer
-- [ ] All project-memory files exist; `CLAUDE.md` is under 150 lines
-- [ ] `docs/FREE_PLAN_LIMITS.md` records dated limits and the card rule for each service
+- [x] The app runs from a fresh clone with no keys
+- [x] CI runs lint, type check, unit tests, build and a secret scan, and passes
+- [x] The live URL loads at 360 px and laptop width with the unofficial-project footer
+- [x] All project-memory files exist; `CLAUDE.md` is under 150 lines
+- [x] `docs/FREE_PLAN_LIMITS.md` records dated limits and the card rule for each service
 
 **M1 Accounts and data:** sign-in, profile, favourite team, sync, scoreboard, schedule, game page, league table
 - [ ] Google and GitHub sign-in work on the live site, and a favourite team is saved
