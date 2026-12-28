@@ -13,13 +13,14 @@ create table public.sync_state (
 );
 insert into public.sync_state default values;
 
--- Daily limits per purpose. They add up to 95: five requests are never used.
+-- Daily limits per purpose. They add up to 87. Of the other 13, the owner's
+-- earlier app uses up to 8 (it shares the API key) and 5 are never used.
 create table public.api_limits (
   purpose text primary key,
   daily_limit integer not null check (daily_limit >= 0)
 );
 insert into public.api_limits (purpose, daily_limit)
-values ('scores', 45), ('box_score', 18), ('tables', 12), ('backfill', 20);
+values ('scores', 45), ('box_score', 18), ('tables', 12), ('backfill', 12);
 
 create table public.api_usage (
   day date not null,
@@ -142,7 +143,7 @@ begin
     and l.purpose = u.purpose
     and u.used < l.daily_limit
     -- Raising one limit by mistake must still not break the daily total.
-    and (select sum(t.used) from public.api_usage t where t.day = today) < 95
+    and (select sum(t.used) from public.api_usage t where t.day = today) < 87
   returning true into allowed;
 
   return coalesce(allowed, false);

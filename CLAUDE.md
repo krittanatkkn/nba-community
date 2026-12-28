@@ -52,7 +52,7 @@ Next.js 16 differs from older versions: read `node_modules/next/dist/docs/` befo
 
 - Only the scheduled Supabase Edge Function calls Highlightly. Pages read Postgres.
 - Highlightly allows storing and displaying its data, but not redistributing it. Never expose sports tables to `anon` or `authenticated`, and add no export, feed or public JSON endpoint for them.
-- 100 requests a day, shared across everything. Stop at the reserve of 5, back off on 429, log every run in `sync_runs`.
+- 100 requests a day, shared with the owner's earlier app (up to 8). The sync uses at most 87 and stops at the reserve of 5, back off on 429, log every run in `sync_runs`.
 - Show "Updated X minutes ago". Never call scores live.
 - Label our own averages "calculated by us"; hide them until the backfill is complete.
 - Store UTC, display the visitor's time zone.

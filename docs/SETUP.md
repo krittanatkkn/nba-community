@@ -31,7 +31,7 @@ npx supabase functions deploy sync --use-api
 
 ## 3. Sync secrets
 
-1. Stop any other app that uses the same Highlightly key. The 100 daily requests are shared.
+1. The 100 daily requests are shared by every app on the same Highlightly key. This app uses at most 87, so keep any other app to 8 or fewer.
 2. In the Supabase SQL Editor, run this with your own project URL. It creates a random token that can only start a sync:
 
    ```sql

@@ -26,7 +26,7 @@ select is(
 update public.api_limits set daily_limit = 500 where purpose = 'backfill';
 select is(
   (select count(*) from generate_series(1, 200) where public.use_api_request('backfill')),
-  77::bigint, 'the daily total stops at 95 even if a limit is set too high');
+  69::bigint, 'the daily total stops at 87 even if a limit is set too high');
 select is(public.use_api_request('scores'), false, 'nothing is left for other purposes');
 
 delete from public.api_usage where day is not null;

@@ -24,8 +24,8 @@ Updated 2026-12-28. Live site: https://nba-community.vercel.app
 
 ## Known problems
 - **Not proven:** the league-wide `date` query. The earlier app only asked for one team
-- The owner's earlier app shares the same daily request limit; stop its sync first
-- The box score backfill gets 20 requests a day, so about 450 earlier games take three to four weeks
+- The owner's earlier app shares the 100 daily requests. It must stay on one run a day; each manual run costs at least 4 more
+- The box score backfill gets 12 requests a day, so about 450 earlier games take five to six weeks
 - The site shows sample data until its keys are set. Set them only after the tables exist, or the build fails
 - `eslint-config-next` does not support TypeScript 7 yet, so TypeScript stays on 5.x
 - npm reports peer dependency overrides for ESLint 10; lint runs correctly
