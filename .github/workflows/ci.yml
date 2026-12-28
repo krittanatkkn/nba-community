@@ -81,7 +81,18 @@ jobs:
       - run: npm ci
       # A throwaway Supabase. Its keys exist only on this runner.
       - run: echo "SYNC_TOKEN=ci-only" > supabase/functions/.env
-      - run: npx supabase start -x realtime,storage-api,imgproxy,mailpit,postgres-meta,studio,logflare,vector,supavisor
+      - name: Start Supabase, with one retry because it downloads several images
+        run: |
+          start() {
+            npx supabase start -x realtime,storage-api,imgproxy,mailpit,postgres-meta,studio,logflare,vector,supavisor > start.log 2>&1
+          }
+          for attempt in 1 2; do
+            start && exit 0
+            echo "::warning title=supabase start, attempt $attempt::$(tail -n 15 start.log | tr '\n' ' ')"
+            npx supabase stop --no-backup
+            sleep 15
+          done
+          exit 1
       - run: |
           npx supabase status -o env \
             --override-name api.url=NEXT_PUBLIC_SUPABASE_URL \
