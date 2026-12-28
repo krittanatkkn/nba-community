@@ -16,3 +16,9 @@
 | 2026-12-25 | Fonts come from npm packages and are served by the site | No visitor requests to a font host, and builds don't depend on one | Google Fonts |
 | 2026-12-25 | CI actions are pinned to exact commits | A changed tag cannot alter our CI | Version tags |
 | 2026-12-28 | Sports tables are not readable through Supabase's public Data API. The server reads them and sends finished pages; changes the plan's "public read" for sports data | Highlightly's terms, as quoted in a search extract, forbid offering its data through our own API, feed, export or dataset. A table readable with the publishable key would be one | Public read policies on sports tables |
+| 2026-12-28 | Highlightly data may be stored and shown on the site | The owner read the current terms and confirmed that they allow it | Stopping before M1 |
+| 2026-12-28 | Each kind of request has its own daily limit: scores 45, box scores 18, tables 12, backfill 20. The database counts them and stops at 95 in total | A long backfill can never use up the requests that live scores need | One shared counter |
+| 2026-12-28 | Pages and favourite teams use the US game day, which ends at 6 am Eastern. Times are shown in the visitor's own zone | Games are organised by US day, and late games end after midnight | The visitor's calendar day |
+| 2026-12-28 | New members get a random handle and the name "New fan" | Nothing is copied from an email address or a provider account | Using the Google or GitHub name |
+| 2026-12-28 | CI runs on every branch push | Database tests need a real Supabase, which runs only in CI, before a pull request exists | Pull requests only |
+| 2026-12-28 | Box scores are stored from M1 but shown in M2 | The backfill takes weeks, so it starts early | Starting the backfill in M2 |

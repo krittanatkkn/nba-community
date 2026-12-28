@@ -13,7 +13,7 @@ function setup(options: {
   jobs?: Job[];
   budget?: Partial<Record<Purpose, number>>;
 }) {
-  const budget = { scores: 45, box_score: 18, tables: 8, backfill: 24, ...options.budget };
+  const budget = { scores: 45, box_score: 18, tables: 12, backfill: 20, ...options.budget };
   const calls: string[] = [];
   const store = {
     begin: vi.fn(async () =>

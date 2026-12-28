@@ -6,7 +6,7 @@ Last updated: 2026-12-25
 
 ## Statistics
 
-- Sources: 15 raw documents (not committed)
+- Sources: 20 raw documents (not committed)
 - Articles: 5 compiled wiki articles
 - Outputs: 0 generated artifacts
 - Last compiled: 2026-12-25
@@ -22,4 +22,5 @@ Last updated: 2026-12-25
 
 ## Recent Changes
 
+- 2026-12-28: 5 Supabase sources added; data-sync, database-security and lessons-learned updated
 - 2026-12-25: Wiki created, 15 sources ingested, 4 articles compiled

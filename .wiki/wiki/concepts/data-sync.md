@@ -5,10 +5,11 @@ sources:
   - raw/articles/2026-12-25-supabase-cron.md
   - raw/articles/2026-12-25-supabase-schedule-functions.md
   - raw/articles/2026-12-25-supabase-function-limits.md
+  - raw/articles/2026-12-28-supabase-functions-auth.md
   - raw/articles/2026-12-25-next-caching.md
   - raw/articles/2026-12-25-next-installation.md
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-28
 tags: [sync, supabase]
 aliases: []
 confidence: high
@@ -38,6 +39,8 @@ Supabase's example sends the project's secret key with the request. The same pag
 
 **We send a random token that only starts the sync.** The function compares it with its own copy. A leaked token could trigger a sync, but the database lock and daily budget limit the damage.
 
+Such a function needs `verify_jwt = false` in the Supabase config, because the caller is not a signed-in user. The function must then check the token itself before doing anything else.
+
 ## Caching pages
 
 Next.js can cache data with `use cache` and an explicit `cacheLife`. Short lifetimes on public pages reduce database traffic between syncs.
@@ -52,5 +55,6 @@ Next.js can cache data with `use cache` and an explicit `cacheLife`. Short lifet
 - [Supabase Cron](https://supabase.com/docs/guides/cron): scheduling
 - [Scheduling Edge Functions](https://supabase.com/docs/guides/functions/schedule-functions): the pattern and the key warning
 - [Edge Functions limits](https://supabase.com/docs/guides/functions/limits): duration, CPU, memory
+- [Edge Function auth](https://supabase.com/docs/guides/functions/auth): `verify_jwt` and environment variables
 - [Next.js caching](https://nextjs.org/docs/app/getting-started/caching): cache lifetimes
 - [Next.js installation](https://nextjs.org/docs/app/getting-started/installation): requirements

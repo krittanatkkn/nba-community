@@ -14,12 +14,13 @@ Node 26 is required (`.node-version`).
 | `npm run lint`, `npm run typecheck`, `npm test` | Checks; safe to run in parallel |
 | `npm run build` | Production build |
 | `npm run test:e2e` | Browser tests at 360 px and 1280 px; run `build` first. Uses Edge locally, Chromium in CI |
-| `E2E_BASE_URL=https://nba-community.vercel.app npm run test:e2e` | The same tests against the live site |
+| `npm run test:integration`, `npm run test:member` | Sync and member journey; need a local Supabase, so they run in CI |
+| `npx supabase test db` | Database rules; needs Docker, so it runs in CI |
 
 ## Stack
 
 Next.js 16 App Router with Cache Components, React 19, TypeScript strict, Tailwind CSS 4, Vitest, Playwright.
-From M1: Supabase (Postgres, Auth, Cron, Edge Functions). Hosting: Vercel Hobby.
+Supabase (Postgres, Auth, Cron, Edge Functions). Hosting: Vercel Hobby.
 Next.js 16 differs from older versions: read `node_modules/next/dist/docs/` before using an API ([AGENTS.md](AGENTS.md)).
 
 ## Folder map
@@ -29,9 +30,12 @@ Next.js 16 differs from older versions: read `node_modules/next/dist/docs/` befo
 | `src/app` | Pages, loading, error and not-found states |
 | `src/components` | Shared interface pieces |
 | `src/lib/games` | Game types, rules, sample data; `source.ts` is the only place pages get games |
+| `src/lib/member.ts`, `src/lib/supabase` | Signed-in member, database clients. `admin.ts` bypasses RLS and is for sports data only |
 | `src/lib/site.ts` | Name, disclaimer, navigation (list only pages that exist) |
 | `src/app/globals.css` | Design tokens |
-| `tests/unit`, `tests/e2e` | Vitest and Playwright |
+| `supabase/migrations`, `supabase/tests` | Tables, access rules and their tests |
+| `supabase/functions/sync` | The sync. `plan.ts` decides, `provider.ts` calls, `shape.ts` maps, `store.ts` writes |
+| `tests/unit`, `tests/integration`, `tests/e2e` | Vitest and Playwright |
 | `docs` | Plan, status, decisions, limits, backlog |
 | `.wiki` | Research articles; start at `.wiki/wiki/concepts/_index.md`. Query it before researching again |
 

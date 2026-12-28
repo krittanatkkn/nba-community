@@ -7,8 +7,12 @@ sources:
   - raw/articles/2026-12-25-supabase-testing.md
   - raw/articles/2026-12-25-supabase-auth-ssr.md
   - raw/articles/2026-12-25-next-data-security.md
+  - raw/articles/2026-12-28-supabase-nextjs-auth.md
+  - raw/articles/2026-12-28-supabase-oauth-github.md
+  - raw/articles/2026-12-28-supabase-pgtap.md
+  - raw/articles/2026-12-28-supabase-github-action.md
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-28
 tags: [security, supabase]
 aliases: []
 confidence: high
@@ -45,6 +49,8 @@ Checking a role table from a policy needs such a function, otherwise policies ca
 
 Server Actions can be called directly, without the page. Each one must check the session, validate its input and return only what the page needs.
 
+Read the session with `getClaims()`, which verifies the token. `getSession()` trusts the cookie, and anyone can forge a cookie. `src/proxy.ts` refreshes the session on each request.
+
 ## Testing
 
 pgTAP tests run with `supabase test db`. We run them in CI as a visitor, a member, another member and a moderator.
@@ -60,4 +66,6 @@ pgTAP tests run with `supabase test db`. We run them in CI as a visitor, a membe
 - [API keys](https://supabase.com/docs/guides/api/api-keys): key types and retirement
 - [Testing your database](https://supabase.com/docs/guides/database/testing): pgTAP
 - [Server-side auth](https://supabase.com/docs/guides/auth/server-side/creating-a-client): clients for server rendering
+- [Next.js sign-in](https://supabase.com/docs/guides/auth/server-side/nextjs) and [GitHub sign-in](https://supabase.com/docs/guides/auth/social-login/auth-github): session refresh and code exchange
+- [pgTAP](https://supabase.com/docs/guides/database/extensions/pgtap) and [tests in CI](https://supabase.com/docs/guides/deployment/ci/testing): database tests
 - [Next.js data security](https://nextjs.org/docs/app/guides/data-security): server action checks

@@ -19,7 +19,7 @@ create table public.api_limits (
   daily_limit integer not null check (daily_limit >= 0)
 );
 insert into public.api_limits (purpose, daily_limit)
-values ('scores', 45), ('box_score', 18), ('tables', 8), ('backfill', 24);
+values ('scores', 45), ('box_score', 18), ('tables', 12), ('backfill', 20);
 
 create table public.api_usage (
   day date not null,

@@ -41,7 +41,7 @@ export function StandingsTable({ title, rows }: { title: string; rows: Standing[
               <tr key={row.team.id} className="border-t border-line">
                 <th
                   scope="row"
-                  className="sticky left-0 max-w-44 bg-card px-3 py-2 text-left font-semibold sm:max-w-none"
+                  className="sticky left-0 bg-card px-3 py-2 text-left font-semibold whitespace-nowrap"
                 >
                   <span className="mr-2 inline-block w-5 text-right font-normal text-muted">{index + 1}</span>
                   <span className="sm:hidden">
