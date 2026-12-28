@@ -15,6 +15,8 @@ Never paste a key, token or password into a chat, an issue or a file in this rep
 
 ## 2. Database tables and sync function
 
+Done on 2026-12-28. Repeat only for new migrations or sync changes.
+
 Sign the Supabase CLI in once (it opens a browser):
 
 ```
@@ -25,8 +27,15 @@ Then, after reviewing the files in `supabase/migrations`:
 
 ```
 npx supabase link
-npx supabase db push
-npx supabase functions deploy sync --use-api
+npx supabase db push --remote
+npx supabase functions deploy sync --use-api --remote
+```
+
+`db push` hangs on networks that block the database ports. There, apply the new versions over HTTPS instead:
+
+```
+node scripts/bundle-migrations.mjs VERSION > pending.sql
+npx supabase db query --remote --file pending.sql
 ```
 
 ## 3. Sync secrets

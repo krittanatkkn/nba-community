@@ -30,6 +30,7 @@ summary: "What went wrong or surprised us at each milestone, and what to do next
 - **Give each request budget its own stop.** At first, one spent budget stopped the whole run, so a full backfill would have blocked box scores of recent games.
 - **Next.js keeps the previous page hidden in the document after a link is followed.** Browser tests must match visible elements only.
 - **Deploy tables before the site gets its keys.** Pages are built from the database, so a missing table fails the build.
+- **Some networks block the database ports.** `supabase db push` then hangs without an error. `supabase db query --remote` works over HTTPS, so migrations are bundled into one transaction.
 
 ## See Also
 

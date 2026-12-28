@@ -1,4 +1,5 @@
 # secrets
+pending.sql
 .env
 .env.*
 !.env.example

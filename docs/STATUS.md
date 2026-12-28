@@ -6,7 +6,7 @@ Updated 2026-12-28. Live site: https://nba-community.vercel.app
 - **M0 Foundation**, merged in pull request 1 and deployed
 
 ## In progress
-- **M1 Accounts and data**, on `feat/m1-accounts-data`. The code is written and tested; the live services are not connected yet
+- **M1 Accounts and data**, on `feat/m1-accounts-data`. The code is written and tested. The live tables, the 10-minute schedule and the sync function were deployed on 2026-12-28; the sync waits for its secrets
 
 | M1 acceptance criterion | State |
 |---|---|
@@ -17,7 +17,7 @@ Updated 2026-12-28. Live site: https://nba-community.vercel.app
 | RLS tests pass for all four roles | Tested in CI on a real Supabase |
 
 ## Next
-1. Owner follows [SETUP.md](SETUP.md), in order
+1. Owner adds the sync secrets ([SETUP.md](SETUP.md), step 3), then the website keys (step 4)
 2. Read the first `sync_runs` rows. They show whether Highlightly's league-wide `date` query, page size and time zone work as expected. If they don't, stop and choose another approach
 3. Watch the sync for 48 hours and compare all 30 records
 4. Open and merge the M1 pull request, then test sign-in on the live site

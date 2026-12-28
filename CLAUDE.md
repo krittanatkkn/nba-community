@@ -58,6 +58,8 @@ Next.js 16 differs from older versions: read `node_modules/next/dist/docs/` befo
 - Store UTC, display the visitor's time zone.
 - Fixtures contain made-up results and players. Never commit provider data.
 
+- Live migrations: `supabase db push` cannot connect from the owner's network. Use `scripts/bundle-migrations.mjs` ([docs/SETUP.md](docs/SETUP.md), step 2).
+
 ## Security and quality
 
 - RLS on every table, with policies in the same migration as the table. Test as visitor, member, other member and moderator.
