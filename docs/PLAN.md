@@ -49,7 +49,7 @@ Supabase Cron (every 10 min) -> Edge Function "sync" -> Highlightly API
 
 ## Data model
 
-**Sports data** (public read, written only by the sync)
+**Sports data** (written only by the sync, read only by the server; see DECISIONS.md, 2026-12-28)
 - `teams`: name, abbreviation, conference, our own colours
 - `players` -> `teams` (current team)
 - `games` -> `teams` twice (home, away): UTC tip-off, status, phase, scores, quarter scores

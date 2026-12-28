@@ -15,6 +15,6 @@ Checked on **2026-12-25**. Recheck before adding a service and at each milestone
 
 ## Not verified
 
-- **Highlightly** figures come from search-result extracts of its own pages, not from reading the pages. Its terms on storing, displaying and redistributing data are **unread**. The owner reads them before M1 stores any data.
+- **Highlightly** figures and terms come from search extracts of its own pages, because the site cannot be reached from the development machine. The extract of the [terms](https://highlightly.net/terms/) (section "Data Usage Rights") allows storing the data and displaying it to users of our own site. It forbids supplying the data to third parties, including by API, feed, export or dataset. The extract may predate the 3 November 2026 update, so the owner confirms the current wording before M1 stores data.
 - **Vercel:** the owner signed up and deployed on 2026-12-25 without reporting a card request.
 - **Supabase** card requirement: confirm at sign-up. If it asks for a card, stop.

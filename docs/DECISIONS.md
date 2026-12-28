@@ -15,3 +15,4 @@
 | 2026-12-25 | Publishable and secret Supabase keys only | Legacy `anon` and `service_role` keys are retired in early 2027 | Legacy keys |
 | 2026-12-25 | Fonts come from npm packages and are served by the site | No visitor requests to a font host, and builds don't depend on one | Google Fonts |
 | 2026-12-25 | CI actions are pinned to exact commits | A changed tag cannot alter our CI | Version tags |
+| 2026-12-28 | Sports tables are not readable through Supabase's public Data API. The server reads them and sends finished pages; changes the plan's "public read" for sports data | Highlightly's terms, as quoted in a search extract, forbid offering its data through our own API, feed, export or dataset. A table readable with the publishable key would be one | Public read policies on sports tables |
