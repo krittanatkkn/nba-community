@@ -17,10 +17,8 @@ create table public.players (
   id bigint primary key,
   name text not null,
   jersey text,
-  team_id bigint references public.teams (id),
   updated_at timestamptz not null default now()
 );
-create index players_team_id_idx on public.players (team_id);
 
 create table public.season_phases (
   season integer not null,
