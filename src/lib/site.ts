@@ -8,7 +8,8 @@ export const site = {
 // Only list pages that exist. Later milestones add theirs here.
 export const navigation = [
   { href: "/", label: "Scores" },
-  { href: "/about", label: "About" },
+  { href: "/schedule", label: "Schedule" },
+  { href: "/standings", label: "Standings" },
 ] as const;
 
 export function siteUrl(): URL {

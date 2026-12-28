@@ -63,6 +63,33 @@
     font-weight: 700;
     line-height: 1;
   }
+  .link {
+    color: var(--color-amber);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+  label {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-weight: 600;
+  }
+  .field {
+    width: 100%;
+    min-height: 2.75rem;
+    padding-inline: 0.75rem;
+    border: 1px solid var(--color-muted);
+    border-radius: 0.375rem;
+    background: var(--color-card);
+    color: var(--color-ink);
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--color-coral);
+  }
+  .button:disabled {
+    opacity: 0.7;
+    cursor: progress;
+  }
   .button {
     display: inline-flex;
     align-items: center;

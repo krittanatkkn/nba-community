@@ -5,6 +5,7 @@ const labels: Record<GameStatus, string> = {
   in_progress: "In progress",
   final: "Final",
   postponed: "Postponed",
+  canceled: "Canceled",
 };
 
 export function periodLabel(index: number): string {

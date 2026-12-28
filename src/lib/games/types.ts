@@ -1,4 +1,6 @@
-export type GameStatus = "scheduled" | "in_progress" | "final" | "postponed";
+export type GameStatus = "scheduled" | "in_progress" | "final" | "postponed" | "canceled";
+export type Conference = "EAST" | "WEST";
+export type Phase = "preseason" | "regular" | "playoffs";
 
 export interface Team {
   id: number;
@@ -23,9 +25,31 @@ export interface Game {
   away: TeamLine;
 }
 
-export interface Scoreboard {
-  games: Game[];
-  /** ISO 8601, UTC. */
-  updatedAt: string;
+export interface Standing {
+  team: Team;
+  conference: Conference;
+  position: number;
+  wins: number;
+  losses: number;
+  winPct: number;
+  gamesBack: string | null;
+  streak: string | null;
+  home: string | null;
+  road: string | null;
+  lastTen: string | null;
+}
+
+interface Dated {
+  /** ISO 8601, UTC. Null until the first sync. */
+  updatedAt: string | null;
   isSample: boolean;
+}
+
+export interface GameList extends Dated {
+  games: Game[];
+}
+
+export interface Standings extends Dated {
+  phase: Phase;
+  rows: Standing[];
 }

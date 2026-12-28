@@ -66,6 +66,41 @@ jobs:
       - run: npx supabase db lint --level warning --fail-on warning
       - run: npx supabase test db
 
+  accounts:
+    name: accounts and sync
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      # A throwaway Supabase. Its keys exist only on this runner.
+      - run: echo "SYNC_TOKEN=ci-only" > supabase/functions/.env
+      - run: npx supabase start -x realtime,storage-api,imgproxy,mailpit,postgres-meta,studio,logflare,vector,supavisor
+      - run: |
+          npx supabase status -o env \
+            --override-name api.url=NEXT_PUBLIC_SUPABASE_URL \
+            --override-name auth.publishable_key=NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY \
+            --override-name auth.secret_key=SUPABASE_SECRET_KEY \
+            | grep -E '^(NEXT_PUBLIC_SUPABASE_URL|NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY|SUPABASE_SECRET_KEY)=' \
+            | tr -d '"' >> "$GITHUB_ENV"
+      - name: The deployed sync function starts and refuses callers without the token
+        run: |
+          call() { curl -s -o /dev/null -w '%{http_code}' -X POST "$@" "$NEXT_PUBLIC_SUPABASE_URL/functions/v1/sync"; }
+          test "$(call)" = 401
+          test "$(call -H 'x-sync-token: wrong')" = 401
+          # The right token gets past the check, then stops because CI has no provider key.
+          test "$(call -H 'x-sync-token: ci-only')" = 500
+      - run: npm run test:integration
+      - run: npm run build
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npm run test:member
+
   secrets:
     name: secret scan
     runs-on: ubuntu-latest

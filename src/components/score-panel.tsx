@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { LocalTime } from "./local-time";
 import { periodCount, periodLabel, statusLabel, winner } from "@/lib/games/score";
 import type { Game, TeamLine } from "@/lib/games/types";
@@ -40,7 +41,7 @@ function TeamRow({ line, lit }: { line: TeamLine; lit: boolean }) {
   );
 }
 
-export function ScorePanel({ game }: { game: Game }) {
+export function ScorePanel({ game, linked = false }: { game: Game; linked?: boolean }) {
   const won = winner(game);
   const played = game.home.score !== null && game.away.score !== null;
   const periods = Array.from({ length: periodCount(game) }, (_, index) => index);
@@ -93,6 +94,12 @@ export function ScorePanel({ game }: { game: Game }) {
         <p className="mt-3 border-t border-line pt-3 text-sm text-muted">
           <LocalTime iso={game.tipOff} />
         </p>
+      )}
+      {linked && (
+        <Link href={`/games/${game.id}`} className="link mt-1 inline-flex min-h-11 items-center">
+          Game page
+          <span className="sr-only">{` for ${game.away.team.name} at ${game.home.team.name}`}</span>
+        </Link>
       )}
     </article>
   );

@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { sampleScoreboard } from "@/lib/games/fixtures";
+import { sampleToday } from "@/lib/games/fixtures";
 import { periodLabel, statusLabel, winner } from "@/lib/games/score";
 
-const [inProgress, final, scheduled] = sampleScoreboard(Date.parse("2026-12-25T12:00:00Z")).games;
+const [inProgress, final, scheduled] = sampleToday(Date.parse("2026-12-25T12:00:00Z"));
 
 describe("winner", () => {
   it("is null while a game is in progress, even with a lead", () => {
